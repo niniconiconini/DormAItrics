@@ -35,8 +35,27 @@
                     @if ($errors->any())
                         <p class="slip-error">{{ $errors->first() }}</p>
                     @endif
-                    <label for="concern-message">Your concern:</label>
-                    <textarea id="concern-message" name="message" placeholder="Write your concern..." class="message-box" maxlength="750" required>{{ old('message') }}</textarea>
+                <label for="concern-type">What is your concern?</label>
+                <select id="concern-type" name="concern_type" required>
+                    <option value="">Choose a concern</option>
+                    <option value="air_conditioning" @selected(old('concern_type') === 'air_conditioning')>Air-conditioning or ventilation</option>
+                    <option value="bathroom" @selected(old('concern_type') === 'bathroom')>Bathroom issue</option>
+                    <option value="electrical" @selected(old('concern_type') === 'electrical')>Broken light or electrical issue</option>
+                    <option value="furniture" @selected(old('concern_type') === 'furniture')>Damaged furniture or fixture</option>
+                    <option value="door_lock" @selected(old('concern_type') === 'door_lock')>Door or lock issue</option>
+                    <option value="internet" @selected(old('concern_type') === 'internet')>Wi-Fi connection issue</option>
+                    <option value="noise" @selected(old('concern_type') === 'noise')>Noise disturbance</option>
+                    <option value="pests" @selected(old('concern_type') === 'pests')>Pest concern</option>
+                    <option value="plumbing_leak" @selected(old('concern_type') === 'plumbing_leak')>Plumbing leak</option>
+                    <option value="roommate" @selected(old('concern_type') === 'roommate')>Roommate or shared-living concern</option>
+                    <option value="security" @selected(old('concern_type') === 'security')>Safety or security concern</option>
+                    <option value="waste" @selected(old('concern_type') === 'waste')>Waste disposal</option>
+                    <option value="water_supply" @selected(old('concern_type') === 'water_supply')>Water supply issue</option>
+                    <option value="other" @selected(old('concern_type') === 'other')>Others</option>
+                </select>
+
+                <label for="concern-message">Describe your concern:</label>
+                <textarea id="concern-message" name="message" placeholder="Optional for listed concerns; required if you choose Others." class="message-box" maxlength="750">{{ old('message') }}</textarea>
                     <label for="concern-visibility">Who can see this?</label>
                     <select id="concern-visibility" name="visibility" required>
                         <option value="public" @selected(old('visibility', 'public') === 'public')>Public - visible to all dormers and admins</option>
@@ -48,7 +67,7 @@
                 </form>
                 <dialog id="concern-confirmation" class="concern-confirmation confirmation-modal" aria-labelledby="concern-confirmation-title" aria-describedby="concern-confirmation-message">
                     <h2 id="concern-confirmation-title">Submit this concern?</h2>
-                    <p id="concern-confirmation-message">After submitting, you will not be able to edit or delete this concern. Are you sure you want to continue?</p>
+                    <p id="concern-confirmation-message">After submitting, you can only delete this concern if it hasn't been reviewed yet. Are you sure you want to continue?</p>
                     <div class="concern-confirmation-actions">
                         <button type="button" id="cancel-concern-submit" class="btn-primary btn-danger">Cancel</button>
                         <button type="button" id="confirm-concern-submit" class="btn-primary">Continue</button>
@@ -80,6 +99,16 @@
                                 </div>
                                 <small class="post-time">{{ $concern->created_at->format('M j, Y \a\t g:i A') }}</small>
                             </div>
+                        @if ($concern->status === 'pending' && $currentResidentId !== null && (int) $concern->resident_id === (int) $currentResidentId)
+                            <div class="post-actions concern-admin-actions">
+                                <form method="POST" action="{{ route('concerns.destroy', $concern) }}" class="delete-concern-form">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-primary btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        @endif
+
                         @can('admins')
                             <div class="post-actions concern-admin-actions">
                                 @if ($concern->status === 'pending')
@@ -90,6 +119,7 @@
                                         <button type="submit" class="btn-primary concern-acknowledge-button">Acknowledge</button>
                                     </form>
                                 @endif
+
                                 @if ($concern->status !== 'resolved')
                                     <form method="POST" action="{{ route('concerns.status', $concern) }}" class="resolve-concern-form">
                                         @csrf
@@ -98,7 +128,8 @@
                                         <button type="submit" class="btn-primary concern-resolve-button">Resolve</button>
                                     </form>
                                 @endif
-                                <form method="POST" action="{{ route('concerns.destroy', $concern) }}" onsubmit="return confirm('Are you sure you want to delete this concern? Its replies and likes will be deleted too.')">
+
+                                <form method="POST" action="{{ route('concerns.destroy', $concern) }}" class="delete-concern-form">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn-primary btn-danger">Delete</button>
@@ -106,7 +137,30 @@
                             </div>
                         @endcan           
                     </div>
-                <div class="message concern-message">{{ $concern->message }}</div>
+                    @if (filled($concern->concern_type))
+                        <div class="concern-category">
+                            <span class="concern-category-label">Category:</span>
+                            <span class="concern-category-name">{{ match ($concern->concern_type) {
+                                'air_conditioning' => 'Air-conditioning or ventilation',
+                                'bathroom' => 'Bathroom issue',
+                                'electrical' => 'Broken light or electrical issue',
+                                'furniture' => 'Damaged furniture or fixture',
+                                'door_lock' => 'Door or lock issue',
+                                'internet' => 'Wi-Fi connection issue',
+                                'noise' => 'Noise disturbance',
+                                'pests' => 'Pest concern',
+                                'plumbing_leak' => 'Plumbing leak',
+                                'roommate' => 'Roommate or shared-living concern',
+                                'security' => 'Safety or security concern',
+                                'waste' => 'Waste disposal',
+                                'water_supply' => 'Water supply issue',
+                                'other' => 'Others',
+                            } }}</span>
+                        </div>
+                    @endif
+                    @if (filled($concern->message))
+                        <div class="message concern-message">{{ $concern->message }}</div>
+                    @endif
 
                     <div class="concern-actions">
                         <form method="POST" action="{{ route('concerns.like', $concern) }}" class="like-form">
@@ -192,8 +246,57 @@
             </dialog>
         @endcan        
 
+        <dialog id="delete-concern-confirmation" class="concern-confirmation confirmation-modal" aria-labelledby="delete-concern-title" aria-describedby="delete-concern-message">
+            <h2 id="delete-concern-title">Delete this concern?</h2>
+            <p id="delete-concern-message">Are you sure you want to delete this concern?</p>
+            <div class="concern-confirmation-actions">
+                <button type="button" id="cancel-delete-concern" class="btn-primary">Cancel</button>
+                <button type="button" id="confirm-delete-concern" class="btn-primary btn-danger">Delete</button>
+            </div>
+        </dialog>
+
         <script>
             const csrf = "{{ csrf_token() }}";
+            const deleteConcernConfirmation = document.getElementById('delete-concern-confirmation');
+            const cancelDeleteConcernButton = document.getElementById('cancel-delete-concern');
+            const confirmDeleteConcernButton = document.getElementById('confirm-delete-concern');
+            let pendingDeleteConcernForm = null;
+
+            if (deleteConcernConfirmation && cancelDeleteConcernButton && confirmDeleteConcernButton) {
+                document.querySelectorAll('.delete-concern-form').forEach(form => {
+                    form.addEventListener('submit', event => {
+                        if (form.dataset.confirmed === 'true') {
+                            form.dataset.confirmed = 'false';
+                            return;
+                        }
+
+                        event.preventDefault();
+                        pendingDeleteConcernForm = form;
+                        deleteConcernConfirmation.showModal();
+                    });
+                });
+
+                cancelDeleteConcernButton.addEventListener('click', () => {
+                    pendingDeleteConcernForm = null;
+                    deleteConcernConfirmation.close();
+                });
+
+                confirmDeleteConcernButton.addEventListener('click', () => {
+                    if (!pendingDeleteConcernForm) {
+                        return;
+                    }
+
+                    const form = pendingDeleteConcernForm;
+                    pendingDeleteConcernForm = null;
+                    form.dataset.confirmed = 'true';
+                    deleteConcernConfirmation.close();
+                    form.requestSubmit();
+                });
+
+                deleteConcernConfirmation.addEventListener('cancel', () => {
+                    pendingDeleteConcernForm = null;
+                });
+            }
 
             // ask for confirmation before resolving a concern
             const resolveConfirmation = document.getElementById('resolve-confirmation');
@@ -238,6 +341,26 @@
             }
 
             // ask for confirmation before sending a concern 
+            const concernType = document.getElementById('concern-type');
+            const concernMessage = document.getElementById('concern-message');
+
+            function updateConcernDescriptionRequirement() {
+                if (!concernType || !concernMessage) {
+                    return;
+                }
+
+                const isOther = concernType.value === 'other';
+                concernMessage.required = isOther;
+                concernMessage.placeholder = isOther
+                    ? '[Required] Describe your concern...'
+                    : '[Optional] Describe your concern...';
+            }
+
+            if (concernType && concernMessage) {
+                concernType.addEventListener('change', updateConcernDescriptionRequirement);
+                updateConcernDescriptionRequirement();
+            }
+
             const concernForm = document.getElementById('concern-form');
             const concernConfirmation = document.getElementById('concern-confirmation');
             const confirmConcernButton = document.getElementById('confirm-concern-submit');

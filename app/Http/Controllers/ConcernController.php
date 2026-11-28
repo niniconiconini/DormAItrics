@@ -64,6 +64,7 @@ class ConcernController extends Controller
             'concerns' => $concerns,
             'canPost' => $resident !== null && ! $isAdmin,
             'visibility' => $visibility,
+            'currentResidentId' => $resident?->id,
         ]);
     }
 
@@ -73,13 +74,15 @@ class ConcernController extends Controller
         abort_unless($resident !== null && ! Gate::allows('admins'), 403);
 
         $validated = $request->validate([
-            'message' => 'required|string|max:750',
+            'concern_type' => 'required|in:air_conditioning,bathroom,electrical,furniture,door_lock,internet,noise,pests,plumbing_leak,roommate,security,waste,water_supply,other',
+            'message' => 'nullable|required_if:concern_type,other|string|max:750',
             'visibility' => 'required|in:public,private',
         ]);
 
         Concern::create([
             'resident_id' => $resident->id,
-            'message' => $validated['message'],
+            'concern_type' => $validated['concern_type'],
+            'message' => trim($validated['message'] ?? ''),
             'visibility' => $validated['visibility'],
             'status' => 'pending',
         ]);
@@ -161,7 +164,12 @@ class ConcernController extends Controller
 
     public function destroy(Concern $concern): RedirectResponse
     {
-        abort_unless(Gate::allows('admins'), 403);
+        $resident = $this->currentResident();
+        $isAdmin = Gate::allows('admins');
+        $isOwner = $resident !== null && (int) $concern->resident_id === (int) $resident->id;
+
+        abort_unless($isAdmin || $isOwner, 403);
+        abort_unless($isAdmin || $concern->status === 'pending', 403, 'Dormers can only delete pending concerns.');
 
         $concern->delete();
 

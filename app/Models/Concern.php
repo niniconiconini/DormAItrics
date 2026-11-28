@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable([
     'resident_id',
     'message',
+    'concern_type',
     'visibility',
     'status',
 ])]

@@ -45,6 +45,7 @@ Route::middleware(['auth', 'can:all-users'])->group(function () {
     Route::post('concerns/{concern}/replies', [ConcernController::class, 'reply'])->name('concerns.reply');
     Route::put('concern-replies/{reply}', [ConcernController::class, 'updateReply'])->name('concern-replies.update');
     Route::delete('concern-replies/{reply}', [ConcernController::class, 'destroyReply'])->name('concern-replies.destroy');
+    Route::delete('concerns/{concern}', [ConcernController::class, 'destroy'])->name('concerns.destroy');
 
     // pass slips
     Route::get('pass-slip', [PassSlipController::class, 'index'])->name('pass-slips');
@@ -76,7 +77,6 @@ Route::middleware(['auth', 'can:admins'])->group(function () {
 
     // concerns
     Route::patch('concerns/{concern}/status', [ConcernController::class, 'updateStatus'])->name('concerns.status');
-    Route::delete('concerns/{concern}', [ConcernController::class, 'destroy'])->name('concerns.destroy');
 
     // pass slip management
     Route::get('slips-mgmt', [PassSlipMgmtController::class, 'index'])->name('slips-mgmt');
