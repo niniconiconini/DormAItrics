@@ -22,7 +22,8 @@ class UserController extends Controller
             ->where('status', 'Active')
             ->get();
         $allAccounts = User::with('resident.room');
-        $inactiveAccounts = User::with(['status', 'inactive']);
+        // $inactiveAccounts = User::with(['status', 'inactive']);
+        $inactiveAccounts = User::query();
         $residents = Resident::with(['user', 'room']);
 
         switch (request('view', 'resident')) {
@@ -92,6 +93,9 @@ class UserController extends Controller
             'gender' => 'required|in:Female,Male',
             'phone_number' => 'nullable|regex:/^09\d{9}$/',
             'address' => 'nullable|string|max:255',
+            'city' => 'nullable',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
             'email' => 'required|email|unique:users,email',
             'password' => 'nullable|min:8',
             'user_type' => 'required|in:Admin,Manager,Guard,Resident',
@@ -159,6 +163,9 @@ class UserController extends Controller
             'gender' => $user->gender,
             'phone_number' => $user->phone_number,
             'address' => $user->address,
+            'city' => $user->city,
+            'latitude' => $user->latitude,
+            'longitude' => $user->longitude,
             'email' => $user->email,
             'user_type' => $user->user_type,
             'status' => $user->status,
@@ -194,6 +201,9 @@ class UserController extends Controller
             'gender' => 'required|in:Female,Male',
             'phone_number' => 'nullable|regex:/^09\d{9}$/',
             'address' => 'nullable|string|max:255',
+            'city' => 'nullable',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8',
             'user_type' => 'required|in:Resident',
@@ -260,6 +270,9 @@ class UserController extends Controller
                 'gender' => $user->gender,
                 'phone_number' => $user->phone_number,
                 'address' => $user->address,
+                'city' => $user->city,
+                'latitude' => $user->latitude,
+                'longitude' => $user->longitude,
                 'email' => $user->email,
                 'password_updated' => $request->filled('password'),
                 'user_type' => $user->user_type,
@@ -279,6 +292,9 @@ class UserController extends Controller
             'birthdate' => 'required|date',
             'phone_number' => 'nullable|regex:/^09\d{9}$/',
             'address' => 'nullable|string|max:255',
+            'city' => 'nullable',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
             'password' => 'nullable|min:8',
             'user_type' => 'required|in:Admin,Manager,Guard,Resident',
@@ -393,6 +409,9 @@ class UserController extends Controller
             'gender' => $user->gender,
             'phone_number' => $user->phone_number,
             'address' => $user->address,
+            'city' => $user->city,
+            'latitude' => $user->latitude,
+            'longitude' => $user->longitude,
             'email' => $user->email,
             'password_updated' => $request->filled('password'),
             'user_type' => $user->user_type,

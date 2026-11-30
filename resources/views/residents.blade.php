@@ -244,7 +244,7 @@
                             </div>
                         @endif 
                     @empty
-                        <p>No User found.</p>
+                        <p>No Users found.</p>
                     @endforelse
                 </section>
             @endif
@@ -324,9 +324,13 @@
                                     </div>
                                 </div>
                                 <div class="contact">
-                                    <div class="form-group address">
+                                    <div class="form-group address-group">
                                         <label for="address">Address:</label>
-                                        <input type="text" id="address" name="address" class="form-input" value="{{ old('address') }}">
+                                        <input type="text" class="address-input form-input" name="address" value="{{ old('address') }}">
+                                        <input type="hidden" class="city" name="city">
+                                        <input type="hidden" class="latitude" name="latitude">
+                                        <input type="hidden" class="longitude" name="longitude">
+                                        <div class="address-suggestions"></div>
                                     </div>
                                     <div class="form-group phone_number">
                                         <label for="phone_number">Phone Number:</label>
@@ -442,9 +446,13 @@
                                     </div>
                                 </div>
                                 <div class="contact">
-                                    <div class="form-group address">
+                                    <div class="form-group address-group">
                                         <label for="address">Address:</label>
-                                        <input type="text" id="address" name="address" class="form-input" value="{{ old('address') }}">
+                                        <input type="text" class="address-input form-input" name="address" value="{{ old('address') }}">
+                                        <input type="hidden" class="city" name="city">
+                                        <input type="hidden" class="latitude" name="latitude">
+                                        <input type="hidden" class="longitude" name="longitude">
+                                        <div class="address-suggestions"></div>
                                     </div>
                                     <div class="form-group phone_number">
                                         <label for="phone_number">Phone Number:</label>
@@ -644,9 +652,13 @@
                                     </div>
                                 </div>
                                 <div class="contact">
-                                    <div class="form-group address">
+                                    <div class="form-group address-group">
                                         <label for="address">Address:</label>
-                                        <input type="text" id="address" name="address" class="form-input" value="{{ $selectedUser->address }}" @disabled($isInactive)>
+                                        <input type="text" class="address-input form-input" name="address" value="{{ $selectedUser->address }}" @disabled($isInactive)>
+                                        <input type="hidden" class="city" name="city">
+                                        <input type="hidden" class="latitude" name="latitude" value="{{ $selectedUser->latitude }}">
+                                        <input type="hidden" class="longitude" name="longitude" value="{{ $selectedUser->longitude }}">
+                                        <div class="address-suggestions"></div>
                                     </div>
                                     <div class="form-group phone_number">
                                         <label for="phone_number">Phone Number:</label>

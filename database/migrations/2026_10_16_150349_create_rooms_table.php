@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('room_image');
             $table->string('room_number');
             $table->enum('dorm_name', ['Le Berceau', 'Maison Paul', 'Dorm 2']);
+            $table->enum('gender', ['Female', 'Male']);
             $table->unsignedTinyInteger('capacity');
             $table->unique(['dorm_name', 'room_number']);
             $table->timestamps();

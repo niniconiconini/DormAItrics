@@ -69,7 +69,7 @@
                     <div class="message">{{ $announcement->message }}</div>
                 </div>
             @empty 
-                <p>No announcements yet. Please standby.</p>
+                <p style="text-align: center;">No announcements yet. Please standby.</p>
             @endforelse
             {{-- Page numbers --}}
             @if ($announcements->hasPages())

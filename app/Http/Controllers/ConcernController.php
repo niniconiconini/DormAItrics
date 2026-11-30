@@ -42,7 +42,7 @@ class ConcernController extends Controller
         } elseif ($visibility === 'private') {
             // dormers can only see their own private concerns.
             $query->where('visibility', 'private')
-                ->where('resident_id', $resident?->id ?? 0);
+                ->where('resident_id', $resident->id ?? 0);
         } else {
             // public concerns are visible to all dormers.
             $query->where('visibility', 'public');

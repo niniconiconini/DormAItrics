@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'room_number',
     'room_image',
     'dorm_name',
+    'gender',
     'capacity',
 ])]
 

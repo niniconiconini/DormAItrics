@@ -163,7 +163,7 @@
             <h4 class="chart-heading">Top Resident Locations</h4>
             <div class="leaderboard-card">
                 @forelse($residentLocationLeaderboard as $row)
-                    <div class="leaderboard-row"><span>{{ $row->address }}</span><strong>{{ $row->count }}</strong></div>
+                    <div class="leaderboard-row"><span>{{ $row->city ?? 'NULL CITY' }}</span><strong>{{ $row->count }}</strong></div>
                 @empty
                     <div class="empty-state">No location data available.</div>
                 @endforelse
