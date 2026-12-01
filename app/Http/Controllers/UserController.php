@@ -195,12 +195,14 @@ class UserController extends Controller
             'phone_number' => 'nullable|regex:/^09\d{9}$/',
             'address' => 'nullable|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8',
+            'password' => ['required', 'string', 'regex:/\A(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])(?s:.{8,})\z/u'],
             'user_type' => 'required|in:Resident',
             'resident_type' => 'required|in:Student,Employee',
             'accommodation_type' => 'required|in:Resident,Transient',
             'payment_schedule' => 'required|string',
             'room_type' => 'required|string',
+        ], [
+            'password.regex' => 'Password must be at least 8 characters long and include an uppercase letter, a number, and a special character.',
         ]);
 
         // set defaults
@@ -249,6 +251,11 @@ class UserController extends Controller
             abort(403);
         }
 
+        // leave password input blank to keep old user password
+        $passwordToSet = $request->filled('password') && ! $request->has('reset_password')
+            ? $request->input('password')
+            : null;
+
         // get inactive user info and restore once reactivated
         if ($user->status === 'Inactive' && $request->status === 'Active') {
             $request->merge([
@@ -269,6 +276,15 @@ class UserController extends Controller
             $userActivated = true;
         }
 
+        $passwordRules = $request->has('reset_password')
+            ? 'nullable'
+            : ($request->routeIs('profile.update')
+                ? ['nullable', 'regex:/\A(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])(?s:.{8,})\z/u']
+                : 'nullable|min:8');
+        $passwordMessages = $request->routeIs('profile.update')
+            ? ['password.regex' => 'Password must be at least 8 characters long and include an uppercase letter, a number, and a special character.']
+            : [];
+
         // make sure user inputs are valid
         $validated = $request->validate([
             'last_name' => ['required', 'regex:/^[\pL]+(?:[\s.,-][\pL]+)*$/u', 'max:25'],
@@ -280,16 +296,13 @@ class UserController extends Controller
             'phone_number' => 'nullable|regex:/^09\d{9}$/',
             'address' => 'nullable|string|max:255',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'password' => 'nullable|min:8',
+            'password' => $passwordRules,
             'user_type' => 'required|in:Admin,Manager,Guard,Resident',
             'status' => 'required|in:Active,Inactive,Pending',
             'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-        ]);
+        ], $passwordMessages);
 
-        // leave password input blank to keep old user password
-        if (! $request->filled('password')) {
-            unset($validated['password']);
-        }
+        unset($validated['password']);
 
         // block residents from being able to change user type to be other than resident or deactivate their account
         if ($currentUser->id === $user->id && $currentUser->user_type === 'Resident') {
@@ -321,16 +334,6 @@ class UserController extends Controller
             $user->resident->update([
                 'room_id' => null,
             ]);
-        }
-
-        // update password if input is filled
-        if ($request->filled('password')) {
-            $user->update(['password' => $request->password]);
-        }
-
-        // change password to default when reset button has been pressed
-        if ($request->has('reset_password')) {
-            $user->update(['password' => 'spum123']);
         }
 
         // update resident
@@ -369,6 +372,15 @@ class UserController extends Controller
             $user->resident->update($validated); // create resident / update resident
         }
 
+        if ($passwordToSet !== null) {
+            $user->update(['password' => $passwordToSet]);
+        }
+
+        // change password to default when reset button has been pressed
+        if ($request->has('reset_password')) {
+            $user->update(['password' => 'spum123']);
+        }
+
         if ($request->hasFile('profile_picture')) {
             // delete image being replaced
             if ($user->profile_picture && file_exists(public_path($user->profile_picture))) {
@@ -394,7 +406,7 @@ class UserController extends Controller
             'phone_number' => $user->phone_number,
             'address' => $user->address,
             'email' => $user->email,
-            'password_updated' => $request->filled('password'),
+            'password_updated' => $passwordToSet !== null || $request->has('reset_password'),
             'user_type' => $user->user_type,
             'status' => $user->status,
             'room_image' => $user->profile_picture,

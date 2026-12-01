@@ -102,8 +102,17 @@
                                 <div class="password-group">
                                     <label for="password">Password*:</label>
                                     <div class="password-row">
-                                        <input type="password" id="password" name="password" class="form-input">
+                                        <div class="registration-password-field" data-password-check>
+                                            <input type="password" id="password" name="password" class="form-input" autocomplete="new-password" aria-describedby="password-requirements">
+                                            <button type="button" id="togglePassword" class="registration-password-toggle" aria-controls="password" aria-pressed="false">Show</button>
+                                        </div>
                                     </div>
+                                    <ul id="password-requirements" class="password-requirements" data-password-requirements aria-live="polite">
+                                        <li data-password-rule="uppercase" class="unmet"><span aria-hidden="true">×</span> One uppercase letter</li>
+                                        <li data-password-rule="length" class="unmet"><span aria-hidden="true">×</span> At least 8 characters</li>
+                                        <li data-password-rule="number" class="unmet"><span aria-hidden="true">×</span> One number</li>
+                                        <li data-password-rule="special" class="unmet"><span aria-hidden="true">×</span> One special character</li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="account">

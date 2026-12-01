@@ -78,7 +78,7 @@
                     <div class="card announcement-card slip-card">
                         <div>
                             <div class="title">{{ $slip->purpose }}</div>
-                            <div class="message"><b>Date:</b> {{ \Carbon\Carbon::parse($slip->requested_date_out)->format('M j, Y') }} | <b>Time out:</b> {{ \Carbon\Carbon::parse($slip->requested_time_out)->format('g:i A') }}<br><b>Expected return:</b> {{ $slip->returnAt()->format('M j, Y, g:i A') }}</div>
+                            <div class="message"><div class="slip-date-time"><span><b>Date:</b> {{ \Carbon\Carbon::parse($slip->requested_date_out)->format('M j, Y') }}</span><span><b>Time Out:</b> {{ \Carbon\Carbon::parse($slip->requested_time_out)->format('g:i A') }}</span></div><div><b>Expected Return:</b> {{ $slip->returnAt()->format('M j, Y, g:i A') }}</div></div>
                         </div>
 
                         <div class="slip-side">

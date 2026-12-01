@@ -23,6 +23,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            min-height: 100svh;
         }
 
         .overlay {
@@ -104,6 +105,12 @@
 
         a:hover {
             color: var(--primary-color);
+        }
+
+        #login-form .form-group > a,
+        #login-form form > p {
+            font-size: clamp(1rem, 1.2vw, 1.15rem);
+            line-height: 1.5;
         }
 
         .modal {
@@ -196,6 +203,52 @@
         .login-error-message {
             white-space: pre-line;
         } 
+
+        @media (max-width: 600px) {
+            .overlay {
+                align-items: safe center;
+                padding: 1rem;
+                overflow-y: auto;
+            }
+
+            #login-form {
+                width: min(420px, 100%);
+                margin: auto;
+                padding: 1.5rem;
+            }
+
+            #page-title {
+                font-size: clamp(1.25rem, 2vw, 1.75rem);
+                padding: 0 0 1.25rem;
+            }
+
+            #login-form .form-group {
+                margin-bottom: 1rem;
+                gap: 0.4rem;
+            }
+
+            #login-form .form-group label {
+                font-size: 0.875rem;
+            }
+
+            #login-form .form-input {
+                height: 3rem;
+                font-size: 1rem;
+                border-radius: 0.5rem;
+                padding: 0 0.75rem;
+            }
+
+            #login-form .btn-primary {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            #login-form .form-group > a,
+            #login-form form > p {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+        }
         
     </style>
 </head>

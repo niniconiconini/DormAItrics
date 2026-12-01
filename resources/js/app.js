@@ -1,3 +1,62 @@
+// registration password visibility and complexity feedback
+document.querySelectorAll('[data-password-check]').forEach(passwordField => {
+    const passwordInput = passwordField.querySelector('input');
+    const toggleButton = passwordField.querySelector('.registration-password-toggle');
+    const requirementsList = passwordField.closest('.password-group')?.querySelector('[data-password-requirements]');
+    const requirements = {
+        uppercase: value => /[A-Z]/.test(value),
+        length: value => value.length >= 8,
+        number: value => /\d/.test(value),
+        special: value => /[^A-Za-z0-9]/.test(value),
+    };
+
+    if (!passwordInput || !requirementsList) {
+        return;
+    }
+
+    const updatePasswordRequirements = () => {
+        Object.entries(requirements).forEach(([rule, check]) => {
+            const item = requirementsList.querySelector(`[data-password-rule="${rule}"]`);
+            const isMet = check(passwordInput.value);
+
+            item.classList.toggle('met', isMet);
+            item.classList.toggle('unmet', !isMet);
+            item.querySelector('span').textContent = isMet ? '✓' : '×';
+        });
+    };
+
+    passwordInput.addEventListener('input', updatePasswordRequirements);
+    passwordInput.form?.addEventListener('reset', () => {
+        setTimeout(updatePasswordRequirements, 0);
+    });
+    updatePasswordRequirements();
+
+    toggleButton?.addEventListener('click', () => {
+        const shouldShowPassword = passwordInput.type === 'password';
+        passwordInput.type = shouldShowPassword ? 'text' : 'password';
+        toggleButton.textContent = shouldShowPassword ? 'Hide' : 'Show';
+        toggleButton.setAttribute('aria-pressed', String(shouldShowPassword));
+    });
+});
+
+document.querySelectorAll('input[name="password"]').forEach(passwordInput => {
+    passwordInput.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') {
+            return;
+        }
+
+        const form = passwordInput.form;
+        const saveButton = form?.querySelector('button[type="submit"]:not([name="reset_password"])');
+
+        if (!form || !saveButton) {
+            return;
+        }
+
+        event.preventDefault();
+        saveButton.click();
+    });
+});
+
 // preview image for room and user
 const fileInput = document.querySelector('#profile_picture, #room_image');
 const previewImage = document.getElementById('preview-image');

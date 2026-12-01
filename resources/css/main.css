@@ -500,6 +500,12 @@ color: var(--primary-color);
     font-size: 1rem;
 }
 
+.announcements-page .page-title {
+    font-size: clamp(1.5rem, 6vw, 3rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
 .announcements-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 480px;
@@ -542,11 +548,6 @@ color: var(--primary-color);
     .announcements-content #list-view,
     .announcements-content .home-links {
         grid-column: 1;
-    }
-
-    .announcements-content .home-links {
-        max-width: none;
-        display: flex;
     }
 }
 
@@ -1565,6 +1566,12 @@ color: var(--primary-color);
     line-height: 1.8;
 }
 
+.pass-slips-page #previous .slip-date-time {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+}
+
 .pass-slips-page #previous .slip-side {
     gap: 0.75rem;
 }
@@ -1588,6 +1595,38 @@ color: var(--primary-color);
     min-width: 2.75rem;
     padding: 0.65rem 1rem;
     font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+    .pass-slips-page #previous .slip-card > div:first-child {
+        display: contents;
+    }
+
+    .pass-slips-page #previous .slip-card > div:first-child > .title {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .pass-slips-page #previous .slip-card > div:first-child > .message {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pass-slips-page #previous .slip-card > .slip-side {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .pass-slips-page #previous .slip-date-time {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
 }
 
 /* admin view page styles */
@@ -2127,6 +2166,10 @@ color: var(--primary-color);
     margin-bottom: 0.7rem;
 }
 
+.login-details {
+    align-items: flex-start;
+}
+
 .user-modal .form-group {
     display: flex;
     flex-direction: column;
@@ -2171,8 +2214,8 @@ color: var(--primary-color);
     width: 50%;
     display: flex;
     flex-direction: column;
+    gap: 0.3rem;
     font-weight: bold;
-    padding-top: 0.8rem;
 }
 
 .password-row {
@@ -2190,6 +2233,87 @@ color: var(--primary-color);
     font-weight: 550;
     height: 100%;
     padding: 0.9rem;
+}
+
+.registration-password-field {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+}
+
+.registration-password-field .form-input {
+    padding-right: 4.5rem;
+}
+
+.registration-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    transform: translateY(-50%);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.registration-password-toggle:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.password-requirements {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.75rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.password-requirements li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.password-requirements li span {
+    display: inline-flex;
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 1.15rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+}
+
+.password-requirements .unmet {
+    color: #b4232c;
+}
+
+.password-requirements .unmet span {
+    background: #c9363e;
+}
+
+.password-requirements .met {
+    color: #087443;
+}
+
+.password-requirements .met span {
+    background: #087443;
+}
+
+@media (max-width: 600px) {
+    .password-requirements {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* SECTION HEADER */
@@ -2244,6 +2368,37 @@ color: var(--primary-color);
     border: none;
     background-color: var(--body-color);
     box-shadow: none;
+    max-height: none;
+    overflow: visible;
+}
+
+.profile-management-title {
+    position: static;
+}
+
+@media (max-width: 700px) {
+    .profile-management .password-group {
+        width: 100%;
+    }
+
+    .profile-management .password-row {
+        width: 100%;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .profile-management .password-row .registration-password-field {
+        min-width: 0;
+    }
+
+    .profile-management .registration-password-field .form-input {
+        min-height: 48px;
+    }
+
+    .profile-management .password-row > .btn-primary {
+        min-height: 48px;
+        padding: 0.65rem 0.9rem;
+    }
 }
 
 /* Custom Date Picker for Birthdate */
@@ -2851,7 +3006,7 @@ color: var(--primary-color);
     #mobile-menu-btn {
         display: block;
         position: fixed;
-        top: 10px;
+        top: 6px;
         left: 10px;
         z-index: 10001;
 
@@ -2866,6 +3021,11 @@ color: var(--primary-color);
 
         font-size: 1.5rem;
         font-weight: bold;
+        transition: left .3s ease;
+    }
+
+    body:has(#sidebar.show) #mobile-menu-btn {
+        left: calc(min(85vw, 320px) - 60px);
     }
 
     /* SIDEBAR */
@@ -2876,6 +3036,8 @@ color: var(--primary-color);
         width: 85vw;
         max-width: 320px;
         height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
         overflow-y: auto;
         z-index: 10000;
         transition: left .3s ease;
@@ -2883,6 +3045,27 @@ color: var(--primary-color);
 
     #sidebar.show {
         left: 0;
+    }
+
+    #sidebar .nav-links {
+        min-height: 0;
+        padding-bottom: 70px;
+    }
+
+    #sidebar .menu-bar {
+        height: auto;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    #sidebar .bottom-content {
+        display: flex;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
     }
 
     /* CONTENT */
@@ -2941,11 +3124,6 @@ f
 
     .message {
         font-size: .95rem;
-    }
-
-    /* HIDE PROFILE STRIP */
-    #sidebar .bottom-content {
-        display: none;
     }
 
     .home-layout {

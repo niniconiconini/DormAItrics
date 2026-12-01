@@ -6,7 +6,7 @@
         $isManager = $user->user_type === 'Manager';
         $isResident = $user->user_type === 'Resident';
     @endphp
-    <header class="page-title"  style="margin-bottom: 0;">PROFILE MANAGEMENT</header>
+    <header class="page-title profile-management-title" style="margin-bottom: 0;">PROFILE MANAGEMENT</header>
     <section class="profile-management">
         <div class="card user-modal">
             <h2 class="modal-title">Hello {{ $user->nickname }}!</h2>
@@ -117,9 +117,18 @@
                                 <div class="password-group">
                                     <label for="password">Password*:</label>
                                     <div class="password-row">
-                                        <input type="password" id="password" name="password" class="form-input" placeholder="Leave blank to keep current password">
+                                        <div class="registration-password-field" data-password-check>
+                                            <input type="password" id="password" name="password" class="form-input" placeholder="Leave blank to keep current password" autocomplete="new-password" aria-describedby="profile-password-requirements">
+                                            <button type="button" class="registration-password-toggle" aria-controls="password" aria-pressed="false">Show</button>
+                                        </div>
                                         <button type="submit" name="reset_password" value="1" class="btn-primary">Reset</button>
                                     </div>
+                                    <ul id="profile-password-requirements" class="password-requirements" data-password-requirements aria-live="polite">
+                                        <li data-password-rule="uppercase" class="unmet"><span aria-hidden="true">×</span> One uppercase letter</li>
+                                        <li data-password-rule="length" class="unmet"><span aria-hidden="true">×</span> At least 8 characters</li>
+                                        <li data-password-rule="number" class="unmet"><span aria-hidden="true">×</span> One number</li>
+                                        <li data-password-rule="special" class="unmet"><span aria-hidden="true">×</span> One special character</li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="account">
