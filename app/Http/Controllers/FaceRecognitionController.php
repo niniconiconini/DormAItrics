@@ -18,8 +18,14 @@ class FaceRecognitionController extends Controller
     public function scan(): RedirectResponse
     {
         // recognizing
-        $output = shell_exec('"'.dirname(base_path()).'\facial-recognition\venv\Scripts\python.exe" "'.dirname(base_path()).'\facial-recognition\recognizeinator.py'.'" 2>&1');
-        $residentId = (int) trim((string) $output);
+        $proofDir = str_replace('\\', '/', public_path('images/proof'));
+        $output = trim((string) shell_exec('"'.dirname(base_path()).'\facial-recognition\venv\Scripts\python.exe" "'.dirname(base_path()).'\facial-recognition\recognizeinator.py" "'.$proofDir.'" 2>&1'));
+        logger()->debug('PYTHON SCAN OUTPUT', ['output' => $output]);
+        [$rawId, $proofPath] = array_pad(explode('|', $output), 2, null);
+        $residentId = (int) $rawId;
+
+        // $output = shell_exec('"'.dirname(base_path()).'\facial-recognition\venv\Scripts\python.exe" "'.dirname(base_path()).'\facial-recognition\recognizeinator.py'.'" 2>&1');
+        // $residentId = (int) trim((string) $output);
         // $response = Http::timeout(20)->get('http://127.0.0.1:5000/scan');
         // $response = Http::withoutVerifying()->timeout(20)->get('https://blurred-roulette-unstuffed.ngrok-free.dev/scan');
         // $residentId = (int) trim($response->body());
@@ -29,6 +35,7 @@ class FaceRecognitionController extends Controller
             session()->forget([
                 'recognized_resident_id',
                 'recognized_resident_name',
+                'recognized_proof_image',
                 'confirmIdentity',
             ]);
             if ($attempts >= 3) {
@@ -47,7 +54,7 @@ class FaceRecognitionController extends Controller
         }
         $resident = Resident::find($residentId);
 
-        session(['recognized_resident_id' => $residentId, 'confirmIdentity' => true, 'recognized_resident_name' => $resident->user->nickname.' '.$resident->user->last_name]);
+        session(['recognized_resident_id' => $residentId, 'confirmIdentity' => true, 'recognized_resident_name' => $resident->user->nickname.' '.$resident->user->last_name, 'recognized_proof_image' => $proofPath]);
 
         return redirect()->route('facial-recognition');
     }
@@ -64,6 +71,12 @@ class FaceRecognitionController extends Controller
             ->latest()
             ->first();
         if ($openLog) {
+
+            // Delete the unused snapshot since we only keep Time-Out proofs
+            $unusedProof = session('recognized_proof_image');
+            if ($unusedProof && file_exists(public_path($unusedProof))) {
+                @unlink(public_path($unusedProof));
+            }
 
             // DEBUG: Check values before updating
             logger()->debug('BEFORE UPDATE', [
@@ -135,6 +148,7 @@ class FaceRecognitionController extends Controller
             'departed_at' => now(),
             'pass_slip_id' => $activePassSlip->id,
             'notes' => 'None',
+            'proof_image' => session('recognized_proof_image'),
             'time_out_approver' => Auth::id(),
         ]);
 
@@ -162,6 +176,7 @@ class FaceRecognitionController extends Controller
             'departed_at' => now(),
             'pass_slip_id' => null,
             'notes' => $request->notes,
+            'proof_image' => session('recognized_proof_image'),
             'time_out_approver' => Auth::id(),
         ]);
 
