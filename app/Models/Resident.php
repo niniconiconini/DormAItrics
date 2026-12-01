@@ -95,7 +95,7 @@ class Resident extends Model
     /**
      * @return HasOne<Review, $this>
      */
-    public function review(): HasMany
+    public function review(): HasOne
     {
         return $this->hasOne(Review::class);
     }

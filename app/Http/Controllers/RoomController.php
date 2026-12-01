@@ -45,11 +45,13 @@ class RoomController extends Controller
         $validated = $request->validate([
             'room_number' => ['required', Rule::unique('rooms')->where(fn ($query) => $query->where('dorm_name', $request->dorm_name))],
             'dorm_name' => 'required',
+            'gender' => 'required',
             'capacity' => 'required|integer|min:1',
-            'room_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'room_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ], [ // for error messages
             'room_number.required' => 'Please enter a room number.',
             'room_number.unique' => 'Room already exists.',
+            'gender.required' => 'Please select a gender for the room.',
             'capacity.required' => 'Please select a room capacity.',
             'room_image.required' => 'Please upload a picture of the room',
             'room_image.image' => 'The selected file must be an image.',
@@ -69,6 +71,15 @@ class RoomController extends Controller
             // validate image input
             $request->file('room_image')->move(public_path('images/rooms'), $imageName);
             $validated['room_image'] = '/images/rooms/'.$imageName;
+        } else {
+            $validated['room_image'] = match ((int) $request->capacity) {
+                1 => '/images/rooms/1r.jpg',
+                2 => '/images/rooms/2r.jpg',
+                3 => '/images/rooms/3r.jpg',
+                4 => '/images/rooms/4r.jpg',
+                8 => '/images/rooms/8r.jpg',
+                default => asset('images/rooms/spum.jpg'),
+            };
         }
 
         // validation inputs for capacity depending on dorm
@@ -92,6 +103,7 @@ class RoomController extends Controller
                 'receipt' => ['action' => 'Added',
                     'room_number' => $validated['room_number'],
                     'dorm_name' => $validated['dorm_name'],
+                    'gender' => $validated['gender'],
                     'capacity' => $validated['capacity'],
                     'room_image' => $validated['room_image'],
                 ]]);
@@ -118,6 +130,11 @@ class RoomController extends Controller
             return back()->withErrors(['error' => 'Resident is already assigned to another room.']);
         }
 
+        // check if resident's gender matches the room's gender
+        if ($resident->user->gender !== $room->gender) {
+            return back()->withErrors(['error' => 'Gender does not match room gender.']);
+        }
+
         // check if resident's preferred room type matches the room's capacity
         if ((int) $resident->room_type !== (int) $room->capacity) {
             return back()->withErrors(['error' => 'Room type preference does not match.']);
@@ -126,11 +143,6 @@ class RoomController extends Controller
         // set gender, accommodation type, and resident type to room by assigning first resident
         $firstOccupant = $room->residents()->with('user')->first();
         if ($firstOccupant) {
-            // gender
-            if ($resident->user->gender !== $firstOccupant->user->gender) {
-                return back()->withErrors(['error' => 'Gender does not match existing occupant.']);
-            }
-
             // resident / transient
             if ($resident->accommodation_type !== $firstOccupant->accommodation_type) {
                 return back()->withErrors(['error' => 'Accommodation type does not match.']);
@@ -166,11 +178,13 @@ class RoomController extends Controller
         $validated = $request->validate([
             'room_number' => ['required', Rule::unique('rooms')->where(fn ($query) => $query->where('dorm_name', $request->dorm_name))->ignore($room->id)],
             'dorm_name' => 'required',
+            'gender' => 'required',
             'capacity' => 'required|integer|min:1',
             'room_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ], [ // for error messages
             'room_number.required' => 'Please enter a room number.',
             'room_number.unique' => 'Room already exists.',
+            'gender.required' => 'Please select a gender for the room.',
             'capacity.required' => 'Please select a room capacity.',
             'room_image.required' => 'Please upload a picture of the room',
             'room_image.image' => 'The selected file must be an image.',
@@ -194,6 +208,19 @@ class RoomController extends Controller
             // validate image input
             $request->file('room_image')->move(public_path('images/rooms'), $imageName);
             $validated['room_image'] = '/images/rooms/'.$imageName;
+        } else {
+            $validated['room_image'] = match ((int) $request->capacity) {
+                1 => '/images/rooms/1r.jpg',
+                2 => '/images/rooms/2r.jpg',
+                3 => '/images/rooms/3r.jpg',
+                4 => '/images/rooms/4r.jpg',
+                8 => '/images/rooms/8r.jpg',
+                default => asset('images/rooms/spum.jpg'),
+            };
+        }
+
+        if ($room->residents()->exists() && $request->gender !== $room->gender) {
+            return back()->withErrors(['gender' => 'Cannot change gender while occupants are assigned.']);
         }
 
         // validation inputs for capacity depending on dorm
@@ -218,6 +245,7 @@ class RoomController extends Controller
                 'receipt' => ['action' => 'Updated',
                     'room_number' => $validated['room_number'],
                     'dorm_name' => $validated['dorm_name'],
+                    'gender' => $validated['gender'],
                     'capacity' => $validated['capacity'],
                     'room_image' => $validated['room_image'] ?? null,
                 ]]);

@@ -100,10 +100,14 @@
                                     </div>
                                 </div>
                             <div class="contact">
-                                <div class="form-group address">
-                                    <label for="address">Address:</label>
-                                    <input type="text" id="address" name="address" class="form-input" value="{{ $user->address }}">
-                                </div>
+                                <div class="form-group address-group">
+                                        <label for="address">Address:</label>
+                                        <input type="text" class="address-input form-input" name="address" value="{{ $user->address }}">
+                                        <input type="hidden" class="city" name="city" value="{{ $user->city }}">
+                                        <input type="hidden" class="latitude" name="latitude" value="{{ $user->latitude }}">
+                                        <input type="hidden" class="longitude" name="longitude" value="{{ $user->longitude }}">
+                                        <div class="address-suggestions"></div>
+                                    </div>
                                 <div class="form-group phone_number">
                                     <label for="phone_number">Phone Number:</label>
                                     <input type="tel" id="phone_number" name="phone_number" class="form-input" value="{{ $user->phone_number }}">

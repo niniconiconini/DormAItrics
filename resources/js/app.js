@@ -62,6 +62,25 @@ const fileInput = document.querySelector('#profile_picture, #room_image');
 const previewImage = document.getElementById('preview-image');
 const previewText = document.getElementById('preview-text');
 const fileName = document.getElementById('file-name');
+const capacitySelect = document.getElementById('capacity');
+
+if (capacitySelect && previewImage) {
+    capacitySelect.addEventListener('change', function() {
+        const roomImages = {
+            1: '/images/rooms/1r.jpg',
+            2: '/images/rooms/2r.jpg',
+            3: '/images/rooms/3r.jpg',
+            4: '/images/rooms/4r.jpg',
+            8: '/images/rooms/8r.jpg',
+        }
+
+        previewImage.src = roomImages[this.value] ?? '/images/rooms/spum.jpg';
+        previewImage.style.display = 'block';
+        if (previewText) {
+            previewText.style.display = 'none';
+        }
+    });
+}
 
 if (fileInput && previewImage) {
     const originalImage = previewImage.src;
@@ -152,6 +171,52 @@ if (statusSelect) {
     });
 }
 
+// user address map picker
+document.querySelectorAll('.address-input').forEach(input => {
+    const wrapper = input.closest('.address-group');
+    const suggestions = wrapper.querySelector('.address-suggestions');
+    const latitude = wrapper.querySelector('.latitude');
+    const longitude = wrapper.querySelector('.longitude');
+    const city = wrapper.querySelector('.city');
+    let timeout;
+
+    input.addEventListener('input', () => {
+        clearTimeout(timeout);
+        if(input.value.length < 3){
+            suggestions.innerHTML = '';
+            return;
+        }
+
+        timeout = setTimeout(async () => {
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&q=${encodeURIComponent(input.value)}`
+            );
+            const results = await response.json();
+            suggestions.innerHTML = '';
+            results.slice(0,5).forEach(result => {
+                const item = document.createElement('div');
+                item.textContent = result.display_name;
+                item.classList.add('suggestion-item');
+                item.addEventListener('mousedown', () => {
+                    input.value = result.display_name;
+                    latitude.value = result.lat;
+                    longitude.value = result.lon;
+                    city.value =
+                        result.address?.city ||
+                        result.address?.town ||
+                        result.address?.municipality ||
+                        result.address?.county ||
+                        result.address?.state ||
+                        result.address?.region ||
+                        result.address?.province ||
+                        '';
+                    suggestions.innerHTML = '';
+                });
+                suggestions.appendChild(item);
+            });
+        }, 400);
+    });
+});
 
 
 // change enroll face to enrolling text

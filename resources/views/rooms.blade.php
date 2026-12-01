@@ -75,7 +75,7 @@
                         @endif
                     </div>
                     <hr>
-                    <p style="text-align: center;">No dorm info yet. Please add the dorm information.</p>
+                    <p style="text-align: center;">No information yet. Please select a dorm and add the room information.</p>
                 </section>
         @endforelse
 
@@ -110,7 +110,9 @@
                             <div class="image-upload">
                                 <div class="image-preview">
                                     <img id="preview-image" src="" alt="Preview" style="display:none;">
-                                    <span id="preview-text" style="text-align: center;">Click "Choose File" to upload an image.
+                                    <span id="preview-text" style="text-align: center;">
+                                        Select a capacity <small>or</small>
+                                        <br><small>Click</small> "Choose File" <small>to upload an image.</small>
                                         <br><small>Image must not exceed 5MB.</small>
                                     </span>
                                 </div>
@@ -130,8 +132,27 @@
                             <input type="text" name="dorm_name" value="{{ request('dorm') }}" readonly class="readonly-field">
                         </div>
                         <div class="form-group">
+                            <label for="Gender">Gender: </label>
+                            <select name="gender">
+                                @if (request('dorm') == 'Le Berceau')
+                                    <option value="Female" @selected(old('gender')) selected>Female</option>
+                                    <option value="Male" @selected(old('gender'))>Male</option>
+                                @elseif (request('dorm') == 'Maison Paul')
+                                    <option value="Male" @selected(old('gender')) selected>Male</option>
+                                    <option value="Female" @selected(old('gender'))>Female</option>
+                                @elseif (request('dorm') == 'Dorm 2')
+                                    <option value="Male" @selected(old('gender')) selected>Male</option>
+                                    <option value="Female" @selected(old('gender'))>Female</option>
+                                @else
+                                    <option value="" selected disabled hidden></option>
+                                    <option value="Female" @selected(old('gender'))>Female</option>
+                                    <option value="Male" @selected(old('gender'))>Male</option>
+                                @endif
+                            </select>
+                        </div>
+                        <div class="form-group">
                             <label for="Capacity">Capacity: </label>
-                            <select name="capacity">
+                            <select name="capacity" id="capacity">
                                 <option value="" selected disabled hidden></option>
                                 @foreach($capacityOptions as $capacity)
                                     <option value="{{ $capacity }}" @selected(old('capacity') == $capacity)>{{ $capacity }}</option>
@@ -198,10 +219,17 @@
                             <input type="text" name="dorm_name" value="{{ $selectedRoom->dorm_name }}" readonly class="readonly-field">
                         </div>
                         <div class="form-group">
+                            <label for="Gender">Gender: </label>
+                            <select name="gender">
+                                <option value="{{ $selectedRoom->gender }}" selected>{{ $selectedRoom->gender }}</option>
+                                <option value="{{ $selectedRoom->gender === 'Female' ? 'Male' : 'Female' }}">{{ $selectedRoom->gender === 'Female' ? 'Male' : 'Female' }}</option>
+                            </select>
+                        </div>    
+                        <div class="form-group">
                             <label for="Capacity">Capacity: </label>
-                            <select name="capacity">
+                            <select name="capacity" id="capacity">
                                 @foreach($capacityOptions as $capacity)
-                                    <option value="{{ $capacity }}" {{ old('capacity', $selectedRoom->capacity) == $capacity ? 'selected' : '' }} @selected( $selectedRoom->capacity == $capacity)>{{ $capacity }}</option>
+                                    <option value="{{ $capacity }}" @selected(old('capacity', $selectedRoom->capacity) == $capacity)>{{ $capacity }}</option>
                                 @endforeach
                             </select>
                         </div>    
@@ -237,11 +265,10 @@
                                 $eligibleResidents = collect();
                                 $firstOccupant = $selectedRoom->residents->first();
                                 foreach ($availableResidents as $resident) {
-                                    $allowed = (int) $resident->room_type === (int) $selectedRoom->capacity;
+                                    $allowed = (int) $resident->room_type === (int) $selectedRoom->capacity && $resident->user->gender === $selectedRoom->gender;
                                     if ($firstOccupant) {
                                         $allowed =
                                             $allowed &&
-                                            $resident->user->gender === $firstOccupant->user->gender &&
                                             $resident->accommodation_type === $firstOccupant->accommodation_type &&
                                             $resident->resident_type === $firstOccupant->resident_type;
                                     }
@@ -291,6 +318,7 @@
                                         style="width: 200px; display:block; margin: 10px auto; border-radius: 8px;">
                                 @endif
                                 <p><strong>Room Number: </strong>{{ session('receipt.room_number') }}</p>
+                                <p><strong>Room Gender: </strong>{{ session('receipt.gender') }}</p>
                                 <p><strong>Dormitory: </strong>{{ session('receipt.dorm_name') }}</p>
                                 <p><strong>Capacity: </strong>{{ session('receipt.capacity') }}</p>
                             </div>

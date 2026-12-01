@@ -2201,8 +2201,29 @@ color: var(--primary-color);
 .phone_number, .nickname, .birthdate, .gender {
     width: 33.33%;
 }
-.address {
+
+.address-group {
     width: 100%;
+    position: relative;
+}
+
+.address-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 99999;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestion-item:hover {
+    background: #f2f2f2;
 }
 
 .first_name, .email, .user_type, .user-status, .accommodation_type, 
@@ -2353,8 +2374,8 @@ color: var(--primary-color);
         align-items: stretch;
     }
 
-    .sidebar, .last_name, .middle_name, .first_name, .nickname, .birthdate, .phone_number,
-    .address, .email, .password-row, .user_type, .user-status, .accommodation_type,
+    .sidebar, .last_name, .middle_name, .first_name, .nickname, .birthdate, .gender, .phone_number,
+    .address-group, .email, .password-group, .user_type, .user-status, .accommodation_type,
     .resident_type, .payment_schedule, .room_type, .check_in_date, .check_out_date {
         width: 100%;
     }

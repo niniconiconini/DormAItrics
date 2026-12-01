@@ -293,9 +293,9 @@ class AnalyticsController extends Controller
         $residentLocationLeaderboard =
             User::where('status', 'Active')
                 ->where('user_type', 'Resident')
-                ->whereNotNull('address')
-                ->selectRaw('address, COUNT(*) as count')
-                ->groupBy('address')
+                ->whereNotNull('city')
+                ->selectRaw('city, COUNT(*) as count')
+                ->groupBy('city')
                 ->orderByDesc('count')
                 ->limit(5)
                 ->get();
