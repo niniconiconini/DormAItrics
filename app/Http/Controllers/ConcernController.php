@@ -74,8 +74,8 @@ class ConcernController extends Controller
         abort_unless($resident !== null && ! Gate::allows('admins'), 403);
 
         $validated = $request->validate([
-            'concern_type' => 'required|in:air_conditioning,bathroom,electrical,furniture,door_lock,internet,noise,pests,plumbing_leak,roommate,security,waste,water_supply,other',
-            'message' => 'nullable|required_if:concern_type,other|string|max:750',
+            'concern_type' => 'required|in:Air Conditioning,Bathroom,Electrical,Furniture,Door Lock,Internet,Noise,Pests,Plumbing Leak,Roommate,Security,Waste,Water Supply,Other',
+            'message' => 'nullable|required_if:concern_type,Other|string|max:750',
             'visibility' => 'required|in:public,private',
         ]);
 

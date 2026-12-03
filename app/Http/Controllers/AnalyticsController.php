@@ -325,8 +325,8 @@ class AnalyticsController extends Controller
                 SUM(visibility = "private") as private_count
             ')->groupByRaw('YEAR(created_at), MONTH(created_at)')->orderByRaw('YEAR(created_at), MONTH(created_at)')->get();
 
-        $commonConcerns = Concern::selectRaw('message, COUNT(*) as count')
-            ->groupBy('message')
+        $commonConcerns = Concern::selectRaw('concern_type, COUNT(*) as count')
+            ->groupBy('concern_type')
             ->orderByDesc('count')
             ->limit(5)
             ->get();

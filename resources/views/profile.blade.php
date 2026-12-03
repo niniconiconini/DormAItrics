@@ -305,6 +305,13 @@
                 'July', 'August', 'September', 'October', 'November', 'December'
             ];
 
+            function closeCalendar() {
+                if (!calendar.hidden) {
+                    calendar.hidden = true;
+                    openButton.setAttribute('aria-expanded', 'false');
+                }
+            }
+
             function renderYearPicker() {
                 const currentYear = today.getFullYear();
                 const selectedYear = displayedMonth.getFullYear();
@@ -406,8 +413,7 @@
                         input.value = value;
                         input.dispatchEvent(new Event('input', { bubbles: true }));
                         input.dispatchEvent(new Event('change', { bubbles: true }));
-                        calendar.hidden = true;
-                        openButton.setAttribute('aria-expanded', 'false');
+                        closeCalendar();
                     });
 
                     grid.append(button);
@@ -476,6 +482,37 @@
             nextButton.addEventListener('click', () => {
                 displayedMonth.setMonth(displayedMonth.getMonth() + 1);
                 renderCalendar();
+            });
+
+            // Hide when clicking anywhere outside the calendar, button, or input
+            document.addEventListener('click', (event) => {
+                const isInside =
+                    calendar.contains(event.target) ||
+                    openButton.contains(event.target) ||
+                    input.contains(event.target);
+
+                if (!isInside) {
+                    closeCalendar();
+                }
+            });
+
+            // Hide when pressing Escape
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeCalendar();
+                }
+            });
+
+            // Hide when tabbing out to another field
+            document.addEventListener('focusin', (event) => {
+                const isInside =
+                    calendar.contains(event.target) ||
+                    openButton.contains(event.target) ||
+                    input.contains(event.target);
+
+                if (!isInside) {
+                    closeCalendar();
+                }
             });
         })();
     </script>

@@ -2214,8 +2214,13 @@ color: var(--primary-color);
     width: 100%;
     background: white;
     border: 1px solid #ccc;
-    z-index: 99999;
+    z-index: 9999;
 }
+
+.address-suggestions:empty {
+    display: none;
+}
+
 
 .suggestion-item {
     padding: 10px;
@@ -2433,6 +2438,7 @@ color: var(--primary-color);
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
     text-align: center;
+    z-index: 99999;
 }
 
 .birthday-month-grid button {

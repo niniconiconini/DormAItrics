@@ -38,20 +38,20 @@
                 <label for="concern-type">What is your concern?</label>
                 <select id="concern-type" name="concern_type" required>
                     <option value="">Choose a concern</option>
-                    <option value="air_conditioning" @selected(old('concern_type') === 'air_conditioning')>Air-conditioning or ventilation</option>
-                    <option value="bathroom" @selected(old('concern_type') === 'bathroom')>Bathroom issue</option>
-                    <option value="electrical" @selected(old('concern_type') === 'electrical')>Broken light or electrical issue</option>
-                    <option value="furniture" @selected(old('concern_type') === 'furniture')>Damaged furniture or fixture</option>
-                    <option value="door_lock" @selected(old('concern_type') === 'door_lock')>Door or lock issue</option>
-                    <option value="internet" @selected(old('concern_type') === 'internet')>Wi-Fi connection issue</option>
-                    <option value="noise" @selected(old('concern_type') === 'noise')>Noise disturbance</option>
-                    <option value="pests" @selected(old('concern_type') === 'pests')>Pest concern</option>
-                    <option value="plumbing_leak" @selected(old('concern_type') === 'plumbing_leak')>Plumbing leak</option>
-                    <option value="roommate" @selected(old('concern_type') === 'roommate')>Roommate or shared-living concern</option>
-                    <option value="security" @selected(old('concern_type') === 'security')>Safety or security concern</option>
-                    <option value="waste" @selected(old('concern_type') === 'waste')>Waste disposal</option>
-                    <option value="water_supply" @selected(old('concern_type') === 'water_supply')>Water supply issue</option>
-                    <option value="other" @selected(old('concern_type') === 'other')>Others</option>
+                    <option value="Air Conditioning" @selected(old('concern_type') === 'Air Conditioning')>Air-conditioning or ventilation</option>
+                    <option value="Bathroom" @selected(old('concern_type') === 'Bathroom')>Bathroom issue</option>
+                    <option value="Electrical" @selected(old('concern_type') === 'Electrical')>Broken light or electrical issue</option>
+                    <option value="Furniture" @selected(old('concern_type') === 'Furniture')>Damaged furniture or fixture</option>
+                    <option value="Door Lock" @selected(old('concern_type') === 'Door Lock')>Door or lock issue</option>
+                    <option value="Internet" @selected(old('concern_type') === 'Internet')>Wi-Fi connection issue</option>
+                    <option value="Noise" @selected(old('concern_type') === 'Noise')>Noise disturbance</option>
+                    <option value="Pests" @selected(old('concern_type') === 'Pests')>Pest concern</option>
+                    <option value="Plumbing Leak" @selected(old('concern_type') === 'Plumbing Leak')>Plumbing leak</option>
+                    <option value="Roommate" @selected(old('concern_type') === 'Roommate')>Roommate or shared-living concern</option>
+                    <option value="Security" @selected(old('concern_type') === 'Security')>Safety or security concern</option>
+                    <option value="Waste" @selected(old('concern_type') === 'Waste')>Waste disposal</option>
+                    <option value="Water Supply" @selected(old('concern_type') === 'Water Supply')>Water supply issue</option>
+                    <option value="Other" @selected(old('concern_type') === 'Other')>Others</option>
                 </select>
 
                 <label for="concern-message">Describe your concern:</label>
@@ -141,20 +141,20 @@
                         <div class="concern-category">
                             <span class="concern-category-label">Category:</span>
                             <span class="concern-category-name">{{ match ($concern->concern_type) {
-                                'air_conditioning' => 'Air-conditioning or ventilation',
-                                'bathroom' => 'Bathroom issue',
-                                'electrical' => 'Broken light or electrical issue',
-                                'furniture' => 'Damaged furniture or fixture',
-                                'door_lock' => 'Door or lock issue',
-                                'internet' => 'Wi-Fi connection issue',
-                                'noise' => 'Noise disturbance',
-                                'pests' => 'Pest concern',
-                                'plumbing_leak' => 'Plumbing leak',
-                                'roommate' => 'Roommate or shared-living concern',
-                                'security' => 'Safety or security concern',
-                                'waste' => 'Waste disposal',
-                                'water_supply' => 'Water supply issue',
-                                'other' => 'Others',
+                                'Air Conditioning' => 'Air-conditioning or ventilation',
+                                'Bathroom' => 'Bathroom issue',
+                                'Electrical' => 'Broken light or electrical issue',
+                                'Furniture' => 'Damaged furniture or fixture',
+                                'Door Lock' => 'Door or lock issue',
+                                'Internet' => 'Wi-Fi connection issue',
+                                'Noise' => 'Noise disturbance',
+                                'Pests' => 'Pest concern',
+                                'Plumbing Leak' => 'Plumbing leak',
+                                'Roommate' => 'Roommate or shared-living concern',
+                                'Security' => 'Safety or security concern',
+                                'Waste' => 'Waste disposal',
+                                'Water Supply' => 'Water supply issue',
+                                'Other' => 'Others',
                             } }}</span>
                         </div>
                     @endif

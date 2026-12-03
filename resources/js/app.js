@@ -216,7 +216,14 @@ document.querySelectorAll('.address-input').forEach(input => {
             });
         }, 400);
     });
+
+    // Clear dropdown when clicking away or tabbing out of the input
+    input.addEventListener('blur', () => {
+        clearTimeout(timeout);
+        suggestions.innerHTML = '';
+    });
 });
+
 
 
 // change enroll face to enrolling text
@@ -265,6 +272,35 @@ if (scanButton) {
         if (!input || !openButton || !calendar) {
             return;
         }
+        
+        // Helper to cleanly close the calendar
+        function closeCalendar() {
+            if (!calendar.hidden) {
+                calendar.hidden = true;
+                openButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Hide when clicking anywhere outside this birthday picker
+        document.addEventListener('click', (event) => {
+            if (!picker.contains(event.target)) {
+                closeCalendar();
+            }
+        });
+
+        // Optional: Also hide when pressing Escape or tabbing out of the picker
+        picker.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeCalendar();
+            }
+        });
+
+        picker.addEventListener('focusout', (event) => {
+            if (!picker.contains(event.relatedTarget)) {
+                closeCalendar();
+            }
+        });
+
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);

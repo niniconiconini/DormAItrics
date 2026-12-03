@@ -41,15 +41,12 @@
                                 </div>
                                 <div class="form-group birthdate">
                                     <label for="add-resident-birthdate">Birthdate*:</label>
-
                                     <div class="birthday-picker" data-birthday-picker>
                                         <input type="date" id="add-resident-birthdate" name="birthdate" class="form-input"
                                             value="{{ old('birthdate') }}" data-role="input">
-
                                         <button type="button" aria-label="Open birthday calendar" aria-expanded="false" data-role="toggle">
                                             <span aria-hidden="true">▦</span>
                                         </button>
-
                                         <div class="birthday-calendar" data-role="calendar" hidden>
                                             <div class="birthday-calendar-header">
                                                 <button type="button" aria-label="Previous month" data-role="previous-month">‹</button>
@@ -57,11 +54,9 @@
                                                 <button type="button" class="birthday-year-button" aria-expanded="false" data-role="year-button">Year</button>
                                                 <button type="button" aria-label="Next month" data-role="next-month">›</button>
                                             </div>
-
                                             <div class="birthday-month-picker" data-role="month-picker" hidden>
                                                 <div class="birthday-month-grid" data-role="month-grid"></div>
                                             </div>
-
                                             <div class="birthday-year-picker" data-role="year-picker" hidden>
                                                 <div class="birthday-year-header">
                                                     <button type="button" aria-label="Previous years" data-role="previous-year-range">‹</button>
@@ -70,7 +65,6 @@
                                                 </div>
                                                 <div class="birthday-year-grid" data-role="year-grid"></div>
                                             </div>
-
                                             <div class="birthday-calendar-grid" data-role="day-grid"></div>
                                         </div>
                                     </div>
@@ -85,9 +79,13 @@
                                 </div>
                             </div>
                             <div class="contact">
-                                <div class="form-group address">
+                                <div class="form-group address-group">
                                     <label for="address">Address:</label>
-                                    <input type="text" id="address" name="address" class="form-input" value="{{ old('address') }}">
+                                    <input type="text" class="address-input form-input" name="address" value="{{ old('address') }}">
+                                    <input type="hidden" class="city" name="city">
+                                    <input type="hidden" class="latitude" name="latitude" value="{{ old('latitude') }}">
+                                    <input type="hidden" class="longitude" name="longitude" value="{{ old('longitude') }}">
+                                    <div class="address-suggestions"></div>
                                 </div>
                                 <div class="form-group phone_number">
                                     <label for="phone_number">Phone Number:</label>

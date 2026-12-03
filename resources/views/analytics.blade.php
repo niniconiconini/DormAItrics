@@ -198,7 +198,7 @@
             <h4 class="chart-heading">Most Common Concerns</h4>
             <div class="leaderboard-card">
                 @forelse($commonConcerns as $row)
-                    <div class="leaderboard-row"><span>{{ Str::limit($row->message, 40) }}</span><strong>{{ $row->count }}</strong></div>
+                    <div class="leaderboard-row"><span>{{ Str::limit($row->concern_type, 40) }}</span><strong>{{ $row->count }}</strong></div>
                 @empty
                     <div class="empty-state">No concerns found.</div>
                 @endforelse
