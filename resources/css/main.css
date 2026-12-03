@@ -3165,3 +3165,493 @@ f
         max-width: 100% !important;
     }
 }
+
+/* User Management */
+@media (max-width: 768px) {
+    #content:has(.residents) {
+        min-width: 0;
+    }
+
+    .residents {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .residents-page-title {
+        margin-bottom: 1.25rem;
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    .residents .dorm-section {
+        min-width: 0;
+        margin-bottom: 2rem;
+    }
+
+    .residents .section-dormname {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .residents .admin-users .section-dormname {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .residents .admin-users .section-dormname h2 {
+        font-size: 1.4rem;
+    }
+
+    .residents .admin-users .section-dormname .btn-primary,
+    .residents .residents-title > .btn-primary {
+        width: 100%;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .residents .residents-title {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+        text-align: center;
+    }
+
+    .residents .residents-title h2 {
+        width: 100%;
+        margin: 0;
+        font-size: 1.45rem;
+    }
+
+    .residents .residents-title h2 .logs-count {
+        display: table;
+        width: fit-content !important;
+        margin: 0.5rem auto 0 !important;
+    }
+
+    .residents .residents-filters {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .residents .residents-filters > h2 {
+        display: none;
+    }
+
+    .residents .residents-filters > select {
+        flex: 1 1 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .residents .residents-filters > a {
+        flex: 1 1 28%;
+        min-width: 0;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        text-align: center;
+    }
+
+    .residents .residents-filters > form {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .residents .residents-filters form .password-row {
+        gap: 0.5rem;
+    }
+
+    .residents .residents-filters form input,
+    .residents .residents-filters form button {
+        min-height: 44px;
+    }
+
+    .residents .flex-view {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.9rem;
+        margin: 0;
+    }
+
+    .residents .admin-users .flex-view > a {
+        display: block;
+        min-width: 0;
+    }
+
+    .residents .admin-users .flex-view > .dorm-card,
+    .residents .admin-users .flex-view > a .dorm-card {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+        text-align: left;
+    }
+
+    .residents .admin-users .room-image.resident-card {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .residents .admin-users .room-number {
+        margin: 0;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .residents .resident-users .flex-view > .card.dorm-card {
+        width: 100%;
+        min-width: 0;
+        padding: 0.75rem;
+        text-align: left;
+    }
+
+    .residents .resident-users .flex-view > .card.dorm-card > a {
+        display: block;
+        min-width: 0;
+    }
+
+    .residents .resident-users .flex-view > .card.dorm-card > a > .dorm-card {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 0.9rem;
+        min-width: 0;
+        text-align: left;
+    }
+
+    .residents .resident-users .room-image.resident-card {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        width: 72px;
+        height: 72px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .residents .resident-users .room-number,
+    .residents .resident-users .room-info {
+        grid-column: 2;
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .residents .resident-users .room-number {
+        font-size: 1rem;
+    }
+
+    .residents .resident-users .room-info {
+        font-size: 0.9rem;
+    }
+
+    .residents .resident-users .flex-view > .card.dorm-card > form {
+        margin-top: 0.75rem;
+        text-align: right;
+    }
+
+    .residents .users-table-wrap {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .residents .users-table-wrap .logs-table {
+        min-width: 620px;
+    }
+}
+
+/* Mobile room management layout for dorm choices, rooms, and dialogs. */
+@media (max-width: 768px) {
+    #content:has(#rooms) {
+        min-width: 0;
+    }
+
+    #rooms {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #rooms > .page-title {
+        margin-bottom: 1.25rem;
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .dorm-section {
+        min-width: 0;
+        margin-bottom: 2rem;
+    }
+
+    #rooms .dorm-section:first-of-type > h2 {
+        font-size: 1.3rem;
+        line-height: 1.35;
+    }
+
+    #rooms .dorm-section:first-of-type > h2 small {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.85rem;
+    }
+
+    #rooms .dorm-section:first-of-type > .flex-view {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 0;
+    }
+
+    #rooms .dorm-section:first-of-type > .flex-view > a {
+        min-width: 0;
+    }
+
+    #rooms .dorm-card {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 0.65rem;
+        text-align: center;
+    }
+
+    #rooms .dorm-card.active {
+        transform: none;
+    }
+
+    #rooms .dorm-card .room-image {
+        height: clamp(90px, 25vw, 130px);
+        padding: 0;
+    }
+
+    #rooms .dorm-card .room-number {
+        margin: 0.4rem 0;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .dorm-card .room-info {
+        font-size: 0.78rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .section-dormname {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    #rooms .section-dormname h2 {
+        font-size: 1.35rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .section-dormname .btn-primary {
+        width: 100%;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #rooms .grid-view {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 0.85rem;
+    }
+
+    #rooms .grid-view > a {
+        min-width: 0;
+    }
+
+    #rooms .room-card {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 0.75rem;
+    }
+
+    #rooms .room-image {
+        height: clamp(140px, 42vw, 190px);
+        padding-bottom: 0.25rem;
+    }
+
+    #rooms .room-number {
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .room-info {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    #rooms .room-modal {
+        width: calc(100vw - 2rem);
+        max-width: 600px;
+        max-height: calc(100dvh - 2rem);
+        padding: 1rem;
+        overflow-y: auto;
+    }
+
+    #rooms .room-modal #update-form,
+    #rooms .room-modal #addroom-form {
+        width: 100%;
+    }
+
+    #rooms .room-modal > .form-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+        width: 100%;
+    }
+
+    #rooms .room-modal > .form-buttons > button,
+    #rooms .room-modal > .form-buttons > a,
+    #rooms .room-modal > .form-buttons > form,
+    #rooms .room-modal > .form-buttons > form > button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        height: auto;
+        padding: 0.65rem 0.45rem;
+        font-size: 0.9rem;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+    }
+
+    #rooms .room-modal > .form-buttons > form {
+        display: block;
+    }
+
+    #rooms .room-modal > .form-buttons > button:hover,
+    #rooms .room-modal > .form-buttons > a:hover,
+    #rooms .room-modal > .form-buttons > form > button:hover {
+        padding: 0.65rem 0.45rem;
+    }
+
+    #rooms .room-modal .assign-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #rooms .room-modal .receipt-box {
+        padding: 0;
+    }
+
+    #rooms .room-modal .receipt-row {
+        flex-direction: column;
+    }
+
+    #rooms .room-modal .receipt-row strong {
+        width: 100%;
+    }
+}
+
+/* Logs */
+@media (max-width: 768px) {
+    #content:has(#facial-recognition-logs),
+    #content:has(#activity-logs) {
+        min-width: 0;
+    }
+
+    #facial-recognition-logs,
+    #activity-logs {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .logs-page-title {
+        font-size: clamp(1.65rem, 7vw, 2.5rem);
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+    }
+
+    .logs-page-title .logs-count {
+        width: fit-content;
+        margin: 0.65rem auto 0;
+        padding: 0.45rem 0.85rem;
+    }
+
+    #facial-recognition-logs > .card,
+    #activity-logs > .card {
+        min-width: 0;
+        padding: 0.65rem;
+    }
+
+    #facial-recognition-logs .logs-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-color: var(--sidebar-color) #e8f2e9;
+        scrollbar-width: thin;
+    }
+
+    #facial-recognition-logs .logs-table {
+        display: table;
+        width: 100%;
+        min-width: 760px;
+    }
+
+    #facial-recognition-logs .logs-table th,
+    #facial-recognition-logs .logs-table td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #facial-recognition-logs .logs-table-wrapper::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    #facial-recognition-logs .logs-table-wrapper::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: var(--sidebar-color);
+    }
+
+    #activity-logs .logs-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-color: var(--sidebar-color) #e8f2e9;
+        scrollbar-width: thin;
+    }
+
+    #activity-logs .logs-table {
+        display: table;
+        width: 100%;
+        min-width: 520px;
+    }
+
+    #activity-logs .logs-table th,
+    #activity-logs .logs-table td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #activity-logs .logs-table-wrapper::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    #activity-logs .logs-table-wrapper::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: var(--sidebar-color);
+    }
+}

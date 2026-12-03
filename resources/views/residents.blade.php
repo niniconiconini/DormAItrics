@@ -1,8 +1,8 @@
 <x-layout>
     <x-slot:title>Dormer Management</x-slot:title>    
-    <header class="page-title">DORMITORY RESIDENTS</header>
+    <header class="page-title residents-page-title">DORMITORY RESIDENTS</header>
     <section class="residents">
-        <section class="dorm-section">
+        <section class="dorm-section admin-users">
             <div class="section-dormname">
                 <h2>Dormitory Administrators</h2>
                 @if (auth()->user()->user_type === 'Admin')
@@ -44,7 +44,7 @@
                 @endforelse
             </section>
         </section>
-        <section class="dorm-section">
+        <section class="dorm-section resident-users">
             <div class="residents-header">
                 <div class="residents-title">
                     <h2 class="section-title">
@@ -78,7 +78,7 @@
                 </div>
             </div>
             <hr>
-            <div class="section-dormname" style="margin-top: 0; margin-bottom: 1rem;">
+            <div class="section-dormname residents-filters" style="margin-top: 0; margin-bottom: 1rem;">
                 <select id="user-view" class="user-view-select" onchange="window.location=this.value">
                     <option value="{{ route('users.index', ['view' => 'all']) }}" @selected(request('view') === 'all')>All Accounts</option>
                     <option value="{{ route('users.index', ['view' => 'resident']) }}" @selected(request('view', 'resident') === 'resident')>Residents</option>
@@ -102,7 +102,7 @@
                 @endif
             </div>
             @if (request('view') === 'all')
-                <div class="card">
+                <div class="card users-table-wrap">
                     <table class="logs-table">
                         <thead>
                             <tr>

@@ -1,7 +1,7 @@
 <x-layout>
     <x-slot:title>Facial Recognition Logs</x-slot:title>
     <section id="facial-recognition-logs">
-        <header class="page-title">FACIAL RECOGNITION LOGS <div class="logs-count">{{ $logs->total() }} Records</div></header>
+        <header class="page-title logs-page-title">FACIAL RECOGNITION LOGS <div class="logs-count">{{ $logs->total() }} Records</div></header>
         <div class="card">
             <div class="logs-table-wrapper">
                 <table class="logs-table">
@@ -17,7 +17,7 @@
                     <tbody>
                         @forelse ($logs as $log)
                             <tr onclick="window.location='{{ route('logs.index', ['modal' => $log->id]) }}'">
-                                <td>
+                                <td data-label="Resident">
                                     <div class="resident-name">
                                         <strong>
                                             {{ $log->resident->user->last_name }},
@@ -25,7 +25,7 @@
                                         </strong>
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Time Out">
                                     <div class="date-info">
                                         <strong>Date: </strong>{{ $log->departed_at->format('M d, Y') }}
                                             <br>
@@ -34,7 +34,7 @@
                                         <strong>Guard: </strong>{{ $log->timeOutApprover->first_name }} {{ $log->timeOutApprover->last_name }}
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Time In">
                                     @if ($log->returned_at)
                                         <div class="date-info">
                                             <strong>Date: </strong>{{ $log->returned_at->format('M d, Y') }}
@@ -49,7 +49,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td>
+                                <td data-label="Pass Slip">
                                     @if ($log->pass_slip_id)
                                         <span class="status-badge approved">
                                            o Yes
@@ -60,7 +60,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td>
+                                <td data-label="Notes">
                                     <div class="notes">
                                         @php
                                             $lines = explode("\n", $log->notes);
@@ -76,7 +76,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="empty-state">
+                                <td colspan="5" class="empty-state">
                                     <div class="empty-icon">📋</div>
                                     <strong>No Resident Logs Yet</strong>
                                     <p>Resident attendance records will appear here.</p>
@@ -178,7 +178,7 @@
     <br>
     @if (auth()->user()->isAdmin())
         <section id="activity-logs">
-            <header class="page-title">ACTIVITY LOGS <div class="logs-count">{{ $activityLogs->total() }} Records</div></header>
+            <header class="page-title logs-page-title">ACTIVITY LOGS <div class="logs-count">{{ $activityLogs->total() }} Records</div></header>
             <div class="card">
                 <div class="logs-table-wrapper">
                     <table class="logs-table">
@@ -192,14 +192,14 @@
                         <tbody>
                             @forelse ($activityLogs as $activity)
                                 <tr>
-                                    <td>
+                                    <td data-label="User">
                                         <strong>
                                             {{ $activity->user->first_name }}
                                             {{ $activity->user->last_name }}
                                         </strong>
                                     </td>
-                                    <td>{{ $activity->created_at->format('M d, Y | h:i A') }}</td>
-                                    <td><strong>{{ $activity->action_taken }}</strong></td>
+                                    <td data-label="Date & Time">{{ $activity->created_at->format('M d, Y | h:i A') }}</td>
+                                    <td data-label="Action Taken"><strong>{{ $activity->action_taken }}</strong></td>
                                 </tr>
                             @empty
                                 <tr>
