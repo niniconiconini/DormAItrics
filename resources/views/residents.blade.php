@@ -126,7 +126,9 @@
                                         @endif
                                     </td>
                                     <td style="font-weight: 600;">
-                                        @if($allAccount->resident?->is_applicant)
+                                        @if($allAccount->user_type !== 'Resident')
+                                            -                                        
+                                        @elseif($allAccount->resident?->is_applicant)
                                             Applicant
                                         @elseif($allAccount->resident?->accommodation_type === 'Resident')
                                             Resident

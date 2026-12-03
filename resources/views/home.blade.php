@@ -132,12 +132,13 @@
                 <a href="https://spumanila.orangeapps.ph/oa_school/" target="_blank" class="btn-primary">Go</a>
             </div>
             <div class="link-item">
-                <span>Public Dormitory Website</span>
-                <a href="http://localhost/dms/" target="_blank" class="btn-primary">Go</a>
-            </div>
-            <div class="link-item">
                 <span>User Manual</span>
-                <a href="https://spumanila-my.sharepoint.com/:w:/g/personal/2023-1272_spumanila_edu_ph/IQAAa6e97inKTrc82ieNu_AEAf9O8Lzq-jRxBheSf-Scgks?e=WHUuaW" target="_blank" class="btn-primary">Go</a>
+                <button 
+                    type="button" 
+                    class="btn-primary" 
+                    onclick="openPdfModal('{{ asset('docs/user-manual.pdf') }}', 'SPUM Dorms User Manual')">
+                    Go
+                </button>
             </div>
         </div>
         
@@ -220,6 +221,50 @@
                     });
                 });
             })();
+        </script>
+
+        {{-- open user manual pdf modal --}}
+        <div id="pdfModal" class="modal" style="display: none !important; z-index: 9999;" onclick="if(event.target === this) closePdfModal()">
+            <div class="card scan-modal logs-modal" style="width: 90%; max-width: 1000px; height: 85vh; display: flex; flex-direction: column;" onclick="event.stopPropagation();">
+                <div class="slip-heading">
+                    <h3 id="pdfModalTitle">User Manual</h3>
+                </div>
+                
+                <div style="flex: 1; width: 90%; margin: 1rem auto; overflow: hidden; border-radius: 8px; border: 1px solid #ccc;">
+                    <iframe id="pdfModalFrame" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+
+                <div class="form-buttons">
+                    <a id="pdfDownloadLink" href="" target="_blank" title="Open in New Tab" class="btn-primary" style="display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px;">
+                        <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </a>
+                    <button type="button" class="btn-primary" onclick="closePdfModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openPdfModal(pdfUrl, title) {
+                const modal = document.getElementById('pdfModal');
+                document.getElementById('pdfModalTitle').textContent = title;
+                document.getElementById('pdfModalFrame').src = pdfUrl;
+                document.getElementById('pdfDownloadLink').href = pdfUrl;
+                modal.style.setProperty('display', 'flex', 'important');
+            }
+
+            function closePdfModal() {
+                const modal = document.getElementById('pdfModal');
+                modal.style.setProperty('display', 'none', 'important');
+                document.getElementById('pdfModalFrame').src = '';
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closePdfModal();
+            });
         </script>
     </section>
 </x-layout>
