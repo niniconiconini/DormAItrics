@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'returned_at',
     'pass_slip_id',
     'notes',
+    'proof_image', // for proof of departure
     'time_out_approver', // for guard in charge
     'time_in_approver', // for guard in charge
 ])]

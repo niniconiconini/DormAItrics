@@ -12,6 +12,7 @@
                             <th>Time In</th>
                             <th>Pass Slip</th>
                             <th>Notes</th>
+                            <th>Time Out Proof</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -71,7 +72,20 @@
                                             <span style="font-style: italic;">{{ $lines[1] }}</span>
                                         @endif
                                     </div>
-
+                                </td>
+                                <td onclick="event.stopPropagation()">
+                                    <div class="proof image">
+                                        @if($log->proof_image)
+                                         <button 
+                                            type="button"
+                                            onclick="event.stopPropagation(); window.openProofModal('{{ asset($log->proof_image) }}', '{{ addslashes($log->resident->user->userName() ?? '') }}', '{{ \Carbon\Carbon::parse($log->departed_at)->format('M d, Y h:i A') }}')"
+                                            class="btn-primary">
+                                            View Proof
+                                        </button>
+                                    @else
+                                        <span class="text-xs text-gray-400">No Image</span>
+                                    @endif
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -133,6 +147,23 @@
             </div>
         </div>
     </section>
+
+    <div id="proofModal" class="modal" style="display: none !important; z-index: 9999;" onclick="if(event.target === this) closeProofModal()">
+        <div class="card scan-modal logs-modal" style="max-width: 520px; height: auto;" onclick="event.stopPropagation();">
+            <div class="slip-heading">
+                <br>
+                <h3 id="proofModalTitle">Time Out Proof</h3>
+                <p id="proofModalTime" style="font-size: 0.9rem; opacity: 0.8; margin-top: 4px;"></p>
+            </div>
+            <div style="display: flex; justify-content: center; margin: 1rem 0;">
+                <img id="proofModalImg" src="" alt="Captured Face Proof" style="max-width: 100%; max-height: 60vh; border-radius: 8px; object-fit: contain;">
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn-primary" onclick="closeProofModal()">Close</button>
+            </div>
+        </div>
+    </div>
+    
     @if($selectedLog)
         <div class="modal">
             <div class="card scan-modal logs-modal" style="height: 50%;">
@@ -260,4 +291,24 @@
             </div>
         </section>
     @endif
+    
+    <script>
+        function openProofModal(imgUrl, residentName, departedAt) {
+            const modal = document.getElementById('proofModal');
+            document.getElementById('proofModalImg').src = imgUrl;
+            document.getElementById('proofModalTitle').textContent = residentName + ' | Time-Out Proof';
+            document.getElementById('proofModalTime').textContent = 'Departed: ' + departedAt;
+            modal.style.setProperty('display', 'flex', 'important');
+        }
+
+        function closeProofModal() {
+            const modal = document.getElementById('proofModal');
+            modal.style.setProperty('display', 'none', 'important');
+            document.getElementById('proofModalImg').src = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeProofModal();
+        });
+    </script>
 </x-layout>
